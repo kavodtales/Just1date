@@ -154,6 +154,9 @@ export function DemoExperience() {
   }
   useEffect(() => {
     const requested = new URLSearchParams(window.location.search).get("view");
+    const workstation =
+      process.env.NEXT_PUBLIC_WORKSTATION_MODE === "true" ||
+      new URLSearchParams(window.location.search).get("mode") === "workstation";
     if (requested === "dates") setView("dates");
     if (!initialized.current) {
       initialized.current = true;
@@ -171,7 +174,8 @@ export function DemoExperience() {
       } catch {
         /* Private browsing may disable storage. */
       }
-      void start();
+      if (workstation) startDevice();
+      else void start();
     }
   }, []);
   useEffect(() => {

@@ -14,6 +14,7 @@
   "scripts": {
     "dev:api": "npm run dev -w @just1date/api",
     "dev:web": "npm run dev -w @just1date/web",
+    "dev:workstation": "node scripts/start-workstation.mjs",
     "dev:admin": "npm run dev -w @just1date/admin",
     "dev:mobile": "npm run start -w @just1date/mobile",
     "lint": "eslint .",

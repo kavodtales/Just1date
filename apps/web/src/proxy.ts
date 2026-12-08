@@ -1,5 +1,16 @@
 import { NextRequest, NextResponse } from "next/server";
 export function proxy(req: NextRequest) {
+  if (
+    process.env.WORKSTATION_MODE === "true" &&
+    ["/discover", "/matches", "/messages", "/dates", "/likes", "/profile"].some(
+      (path) => req.nextUrl.pathname === path || req.nextUrl.pathname.startsWith(`${path}/`),
+    )
+  ) {
+    const url = req.nextUrl.clone();
+    url.pathname = "/demo";
+    url.searchParams.set("mode", "workstation");
+    return NextResponse.redirect(url);
+  }
   const nonce = Buffer.from(crypto.randomUUID()).toString("base64");
   let provider = "";
   try {
